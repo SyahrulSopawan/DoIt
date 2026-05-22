@@ -7,13 +7,16 @@ import { useRouter } from "next/navigation"
 export default function RegisterPage(){
     const router = useRouter()
 
+    const [fullName,setFullName] =useState("")
     const [email,setEmail] = useState("")
     const [password,setPassword] = useState("")
+
 
     async function handleRegister(e:React.FormEvent) {
         e.preventDefault()
 
         const {error} = await Register(
+            fullName,
             email,
             password,
         )
@@ -29,6 +32,7 @@ export default function RegisterPage(){
         <div>
             <h2 className="mb-6 text-xl font-semibold text-white text-center">Create Account</h2>
             <form onSubmit={handleRegister} className="space-y-4">
+                <input type="text" placeholder="FullName" onChange={(e) =>setFullName(e.target.value)} className="w-full rounded-lg border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-slate-500"/>
                 <input type="email" placeholder="Email" onChange={(e) =>setEmail(e.target.value)} className="w-full rounded-lg border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-slate-500"/>
                 <input type="password" placeholder="Password" onChange={(e)=>setPassword(e.target.value)} className="w-full rounded-lg border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-slate-500"/>
 
