@@ -1,4 +1,6 @@
+import { create } from "domain";
 import { createClient } from "./supabase";
+import { error } from "console";
 export async function createTask(task:{
     title:string
     description:string
@@ -41,4 +43,21 @@ export async function getTask() {
         return[]
     }
     return data
+}
+export async function updateTask(id:string,task:{
+    title:string;
+    description:string;
+    status:string;
+    priority:string;
+    category:string;
+    due_date:string;
+}) {
+    const supabase =createClient();
+    const {error}=await supabase.from("tasks").update(task).eq("id",id);
+    return{error};
+}
+export async function deleteTask(id:string) {
+    const supabase = createClient()
+    const{error}=await supabase.from("tasks").delete().eq("id",id);
+    return{error};
 }

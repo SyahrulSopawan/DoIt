@@ -4,10 +4,13 @@ import KanbanColumns from "@/components/dashboard/KanbanColumn";
 import {useState,useEffect} from "react"
 import AddTaskModal from "@/components/dashboard/addTaskModal";
 import { getTask } from "@/lib/tasks";
+import EditTaskModal from "@/components/dashboard/editTaskModal";
 
 export default function DashboardPage(){
     const [openModal,setOpenModal]=useState(false);
-    const [tasks,setTasks] =useState<any[]>([])
+    const [tasks,setTasks] =useState<any[]>([]);
+    const [SelectedTask,setSelectedTask] = useState<any>(null);
+    const [openEditModal,setOpenEditModal] = useState(false);
     useEffect(()=>{
         loadTasks()
     },[])
@@ -41,6 +44,12 @@ export default function DashboardPage(){
             onClose={()=>setOpenModal(false)}
             onTaskCreate={loadTasks}
             />
+            <EditTaskModal
+                open={openEditModal}
+                task={SelectedTask}
+                onClose={()=>setOpenEditModal(false)}
+                onSuccess={loadTasks}
+            />
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <StatCard 
                 title="Total Task"
@@ -69,21 +78,34 @@ export default function DashboardPage(){
                 title="ToDo"
                 count={todoTask.length}
                 tasks={todoTask}
+                onTaskClick={(task)=>{
+                    setSelectedTask(task)
+                    setOpenEditModal(true)
+                }}
                 />
                 <KanbanColumns
                 title="In Progress"
                 count={progressTask.length}
                 tasks={progressTask}
+                onTaskClick={(task)=>{
+                    setSelectedTask(task)
+                    setOpenEditModal(true)}}
                 />
                 <KanbanColumns
                 title="Review"
                 count={reviewTask.length}
                 tasks={reviewTask}
+                onTaskClick={(task)=>{
+                    setSelectedTask(task)
+                    setOpenEditModal(true)}}
                 />
                 <KanbanColumns
                 title="Done"
                 count={doneTask.length}
                 tasks={doneTask}
+                onTaskClick={(task)=>{
+                    setSelectedTask(task)
+                    setOpenEditModal(true)}}
                 />
             </div>
         </div>

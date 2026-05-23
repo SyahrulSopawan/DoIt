@@ -2,6 +2,7 @@
 import TaskCard from "./Taskcard";
 
 type Task={
+    id:string
     title:string
     due_date:string
     category:string
@@ -12,10 +13,11 @@ type KanbanColumnProps={
     title:string
     count:number
     tasks:Task[]
+    onTaskClick:(task:Task)=>void;
 }
 
 export default function KanbanColumns({
-    title,count,tasks
+    title,count,tasks,onTaskClick
 }:KanbanColumnProps){
     return(
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
@@ -30,7 +32,8 @@ export default function KanbanColumns({
                     title={task.title}
                     deadline={task.due_date}
                     category={task.category}
-                    />                
+                    onClick={()=>onTaskClick(task)}  
+                    />              
                 ))}
             </div>
         </div>
